@@ -1,3 +1,36 @@
+# Variables
+database-server: localhost                # Your database server address
+database-port: 1433                       # Your database port
+database-name: FashionStoreDB             # Your database name
+database-username: developer              # Your database username
+database-password: D3v#123457             # Your database password
+
+
+# Application configuration
 spring:
   application:
     name: product-api-reactive-with-spring
+
+  datasource:
+    url: jdbc:sqlserver://${database-server}:${database-port};database=${database-name};encrypt=true;trustServerCertificate=true;
+    username: ${database-username}
+    password: ${database-password}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: 'America/Lima'
+
+record-status:
+  enabled: 'A'
+  disabled: 'E'
+  statuses:
+    - code: ${record-status.enabled}
+      name: Enabled
+    - code: ${record-status.disabled}
+      name: Disabled
